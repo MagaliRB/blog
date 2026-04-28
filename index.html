@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capítulo 01 — Por qué el branding visual sin datos es decoración | Puro Marketing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dark:    #45322E;
+      --blue:    #72B6DB;
+      --light-blue: #D9EDF8;
+      --cream:   #F7E1B9;
+      --white:   #FAFAFA;
+      --text:    #2a1f1c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light-blue);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--light-blue);
+      padding: 36px 48px 24px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(69,50,46,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+
+    .header-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+
+    .header-brand span {
+      font-style: normal;
+      font-weight: 900;
+      color: var(--dark);
+    }
+
+    .header-tagline {
+      font-size: 0.72rem;
+      color: var(--dark);
+      opacity: 0.6;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--light-blue);
+      padding: 80px 48px 64px;
+      max-width: 820px;
+      margin: 0 auto;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .chapter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--dark);
+      opacity: 0.7;
+      margin-bottom: 24px;
+    }
+
+    .chapter-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--dark);
+      opacity: 0.5;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--dark);
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(69,50,46,0.15);
+      font-size: 0.8rem;
+      color: var(--dark);
+      opacity: 0.65;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero-meta strong {
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    /* ── ARTICLE LAYOUT ── */
+    .article-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 48px 100px;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+
+    /* ── INTRO PULL QUOTE ── */
+    .intro-block {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 44px 48px;
+      margin: 0 -48px 60px;
+      position: relative;
+    }
+
+    .intro-block p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .intro-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      line-height: 1;
+      color: var(--blue);
+      opacity: 0.25;
+      position: absolute;
+      top: 12px;
+      left: 36px;
+      pointer-events: none;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .article-section {
+      margin-bottom: 52px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .section-heading::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    /* ── BODY TEXT ── */
+    .article-section p {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: #3a2a26;
+      margin-bottom: 16px;
+    }
+
+    /* ── PULL QUOTE MID-ARTICLE ── */
+    .pull-quote {
+      border-left: 4px solid var(--blue);
+      padding: 20px 32px;
+      margin: 40px 0;
+      background: rgba(114,182,219,0.1);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif !important;
+      font-size: 1.1rem !important;
+      font-style: italic;
+      color: var(--dark) !important;
+      margin: 0 !important;
+      line-height: 1.6 !important;
+    }
+
+    /* ── CASE STUDY BOX ── */
+    .case-box {
+      background: var(--cream);
+      border-radius: 4px;
+      padding: 36px 40px;
+      margin: 40px 0;
+      border-top: 3px solid var(--dark);
+    }
+
+    .case-box-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--dark);
+      opacity: 0.55;
+      margin-bottom: 10px;
+    }
+
+    .case-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+
+    .case-box p {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.93rem;
+      line-height: 1.8;
+      color: #3a2a26;
+    }
+
+    /* ── CONCLUSION ── */
+    .conclusion-block {
+      background: var(--dark);
+      color: var(--light-blue);
+      padding: 52px 48px;
+      margin: 60px -48px 0;
+      border-radius: 2px;
+    }
+
+    .conclusion-block .section-heading {
+      color: var(--cream);
+      font-size: 1.3rem;
+    }
+
+    .conclusion-block .section-heading::before {
+      background: var(--cream);
+      opacity: 0.5;
+    }
+
+    .conclusion-block p {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: rgba(217,237,248,0.85);
+      margin-bottom: 16px;
+    }
+
+    .conclusion-block .closing-line {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(247,225,185,0.3);
+    }
+
+    /* ── REFERENCES ── */
+    .references-section {
+      margin-top: 72px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(69,50,46,0.15);
+    }
+
+    .references-section h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--dark);
+      opacity: 0.55;
+      margin-bottom: 20px;
+    }
+
+    .references-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .references-section li {
+      font-size: 0.82rem;
+      color: var(--dark);
+      opacity: 0.6;
+      line-height: 1.6;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .references-section li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      opacity: 0.4;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: var(--light-blue);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 0.78rem;
+      opacity: 0.9;
+      letter-spacing: 0.04em;
+    }
+
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--cream);
+    }
+
+    footer p { opacity: 0.55; }
+
+    /* ── ANIMATION ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      header { padding: 24px 24px 18px; }
+      .header-tagline { display: none; }
+      .hero { padding: 56px 24px 48px; }
+      .article-wrap { padding: 0 24px 72px; }
+      .intro-block { padding: 36px 28px; margin: 0 -24px 52px; }
+      .conclusion-block { padding: 40px 28px; margin: 52px -24px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-brand"><span>Puro</span> Marketing</div>
+    <div class="header-tagline">Ideas sobre marcas que quieren ser elegidas</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="chapter-label">Capítulo 01</div>
+    <h1 class="hero-title">
+      Por qué el branding visual<br>
+      sin datos<br>
+      <em>es decoración.</em>
+    </h1>
+    <div class="hero-meta">
+      <span>Por <strong>Magali Brukman</strong></span>
+      <span>28 <strong>Abril</strong> 2026</span>
+    </div>
+  </section>
+
+  <!-- ARTICLE -->
+  <main class="article-wrap">
+
+    <!-- INTRO QUOTE -->
+    <div class="intro-block">
+      <p>Las marcas no compiten en góndola. Compiten en la mente.</p>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <div class="article-section">
+      <h2 class="section-heading">Introducción</h2>
+      <p>Muchas marcas invierten tiempo, presupuesto y energía en transformar su identidad visual. Cambian logos, actualizan paletas de colores, simplifican envases, rediseñan redes sociales y modernizan estilos gráficos con la expectativa de verse más actuales, premium o relevantes. En muchos casos, esas decisiones tienen sentido. Los códigos culturales evolucionan, las categorías cambian y una identidad envejece con el tiempo.</p>
+      <p>El problema aparece cuando se espera que ese cambio visual, por sí solo, modifique la conducta del consumidor. Con frecuencia se asume que verse distinto llevará automáticamente a ser elegido de manera diferente. Sin embargo, en la práctica, una mejora estética no necesariamente altera las razones profundas por las cuales una marca gana o pierde preferencia.</p>
+    </div>
+
+    <!-- SECCIÓN 2 -->
+    <div class="article-section">
+      <h2 class="section-heading">La compra no es tan racional como creemos</h2>
+      <p>Durante años predominó la idea de que comprar consistía en comparar alternativas, evaluar atributos, analizar precios y elegir racionalmente la mejor opción. Esa visión clásica fue cuestionada por la psicología cognitiva y la economía conductual.</p>
+      <p>Daniel Kahneman propuso que las personas operan mediante dos sistemas de pensamiento: uno rápido, intuitivo y automático, y otro más lento, deliberativo y analítico. En la vida cotidiana, una gran parte de las decisiones se toma a través del primero. El análisis racional muchas veces aparece después, funcionando como justificación posterior de una elección que ya se inclinó emocional o intuitivamente.</p>
+
+      <div class="pull-quote">
+        <p>Richard Thaler demostró que las decisiones no se producen en el vacío. Muchas veces, cambia más la elección el contexto que la oferta objetiva.</p>
+      </div>
+
+      <p>La forma en que se presenta una opción, el orden de las alternativas, las señales del entorno y el marco general de la elección pueden modificar resultados sin necesidad de cambiar el producto en sí.</p>
+    </div>
+
+    <!-- SECCIÓN 3 -->
+    <div class="article-section">
+      <h2 class="section-heading">Lo que una persona realmente compra</h2>
+      <p>En consumo, esto se observa todos los días. Una persona no elige únicamente un shampoo por su fórmula química, sino también por la confianza que la marca le transmite. No compra solo una zapatilla por su tecnología, sino por la identidad con la que se siente representada. No paga más por un café únicamente por sabor, sino por la experiencia, el entorno y el significado asociado a ese momento.</p>
+      <p>Esto revela que las personas no compran solamente utilidad funcional. También compran reducción de riesgo, pertenencia, identidad, estatus, comodidad emocional y una determinada imagen de sí mismas.</p>
+      <p>Simon Sinek popularizó una idea complementaria al sostener que las personas no compran solo lo que una empresa hace, sino también por qué lo hace. Las marcas fuertes no compiten solo con atributos técnicos, sino también con sentido, narrativa y propósito percibido.</p>
+    </div>
+
+    <!-- SECCIÓN 4 -->
+    <div class="article-section">
+      <h2 class="section-heading">Dónde entra el branding</h2>
+      <p>Si la elección ocurre en buena medida en la mente del consumidor, entonces la competencia entre marcas no sucede únicamente en la góndola o en una tabla comparativa de precios. Sucede en el terreno de la memoria, la percepción y la facilidad de ser elegidas.</p>
+      <p>Ahí aparece el verdadero rol del branding visual. Su función no es decorar una empresa ni simplemente "hacerla linda". Su valor estratégico consiste en transformarse en una señal mental rápida y reconocible. Un color distintivo, una tipografía consistente, una forma particular de envase o un sistema visual coherente ayudan al cerebro a identificar una marca sin esfuerzo y a reducir la incertidumbre frente a múltiples alternativas.</p>
+
+      <div class="pull-quote">
+        <p>El branding visual opera como un atajo cognitivo. Facilita reconocimiento, recordación y familiaridad. En mercados saturados, donde la atención es escasa, ese rol es altamente valioso.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5 -->
+    <div class="article-section">
+      <h2 class="section-heading">Cuando lo visual no alcanza</h2>
+      <p>Sin embargo, para que el branding visual funcione, primero tiene que existir algo valioso detrás. Cuando una marca no posee un posicionamiento claro, cuando no logra explicar por qué debería ser elegida, cuando la experiencia decepciona o cuando el producto no cumple expectativas, cambiar la estética no resuelve el problema de fondo.</p>
+      <p>En esos casos, el rediseño suele producir entusiasmo interno y escaso impacto externo. La organización percibe movimiento porque hay una transformación visible. El consumidor, en cambio, muchas veces no percibe una mejora sustancial en la propuesta.</p>
+      <p>Por eso tantos rebrandings generan conversación dentro de la empresa y resultados modestos fuera de ella.</p>
+    </div>
+
+    <!-- CASE STUDY BOX -->
+    <div class="case-box">
+      <div class="case-box-label">Caso de estudio</div>
+      <h3>El caso Gap (2010)</h3>
+      <p>Uno de los ejemplos más citados. La compañía reemplazó su logo histórico con la intención de modernizar la marca. La reacción negativa fue inmediata y pocos días después decidió volver al diseño anterior.</p>
+      <p>Lo relevante del caso no fue únicamente el rechazo estético. Lo que evidenció fue que ciertos activos visuales acumulan memoria, familiaridad y valor emocional a lo largo del tiempo. Cuando esos activos se modifican sin comprender cómo vive la marca en la mente del consumidor, se corre el riesgo de destruir más valor del que se crea.</p>
+    </div>
+
+    <!-- CONCLUSIÓN -->
+    <div class="conclusion-block">
+      <div class="article-section" style="margin-bottom:0">
+        <h2 class="section-heading">Conclusión</h2>
+        <p>Cada vez resulta más claro que el branding visual no crea valor por sí solo. Lo que hace es volver visible el valor que ya existe. Puede amplificar una propuesta sólida, reforzar una posición competitiva y facilitar la elección. Pero difícilmente compense carencias estratégicas estructurales.</p>
+        <p>Cuando no hay diferenciación real, comprensión profunda del consumidor ni una promesa relevante, el branding queda reducido a decoración: atractiva, moderna y prolija, pero insuficiente.</p>
+        <p class="closing-line">Las marcas más fuertes entienden algo esencial: antes de verse mejor, tienen que significar algo mejor en la cabeza de las personas. Recién entonces lo visual multiplica resultados.</p>
+      </div>
+    </div>
+
+    <!-- REFERENCIAS -->
+    <div class="references-section">
+      <h2>Referencias</h2>
+      <ul>
+        <li>Aaker, D. A. (1996). <em>Building strong brands.</em> Free Press.</li>
+        <li>Gap Inc. (2010). Corporate brand identity update and reversal.</li>
+        <li>Kahneman, D. (2011). <em>Thinking, fast and slow.</em> Farrar, Straus and Giroux.</li>
+        <li>Keller, K. L. (2013). <em>Strategic brand management</em> (4th ed.). Pearson.</li>
+        <li>Sharp, B. (2010). <em>How brands grow.</em> Oxford University Press.</li>
+        <li>Sinek, S. (2009). <em>Start with why.</em> Portfolio.</li>
+        <li>Thaler, R. H. & Sunstein, C. R. (2008). <em>Nudge.</em> Yale University Press.</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">"Puro Marketing"</div>
+    <p>Ideas sobre marcas que quieren ser elegidas &nbsp;·&nbsp; Por Magali Brukman</p>
+  </footer>
+
+</body>
+</html>
